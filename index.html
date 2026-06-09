@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Borras — Marketing Digital · Alternance 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF5EC;
+  --paper-2:#F4E9D8;
+  --ink:#17120D;
+  --ink-soft:#2A211A;
+  --ink-dim:#6B5F52;
+  --coral:#F0502E;
+  --coral-deep:#C73C1E;
+  --sun:#FFC23D;
+  --line:#E2D5C2;
+  --display:'Anton',sans-serif;
+  --body:'Instrument Sans',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 34px}
+.label{font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-deep)}
+.dim{color:var(--ink-dim)}
+.serif-it{font-family:var(--serif);font-style:italic}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:16px 34px;background:rgba(251,245,236,.82);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+nav .logo{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+nav .logo b{color:var(--coral)}
+nav ul{display:flex;gap:24px;list-style:none;align-items:center}
+nav a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.04em;transition:color .2s}
+nav a:hover{color:var(--coral)}
+.nav-cta{background:var(--coral)!important;color:#fff!important;padding:9px 16px!important;border-radius:40px;font-weight:700}
+@media(max-width:780px){nav ul li:not(.cta-li){display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 60px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-8%;top:8%;width:46vw;height:46vw;max-width:560px;max-height:560px;background:radial-gradient(circle at 50% 50%,var(--sun) 0%,rgba(255,194,61,0) 68%);opacity:.55;z-index:0}
+.hero .wrap{position:relative;z-index:2}
+.hero .tag{display:inline-block;margin-bottom:26px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border-radius:40px}
+.hero h1{font-family:var(--display);font-weight:400;line-height:.9;letter-spacing:.005em;text-transform:uppercase;font-size:clamp(2.8rem,8.5vw,6.4rem);color:var(--ink)}
+.hero h1 .hl{color:var(--coral);-webkit-text-stroke:0;position:relative}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.13em;background:var(--sun);z-index:-1;transform:rotate(-1.2deg)}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.75rem);color:var(--ink-soft);max-width:680px;margin-top:30px;line-height:1.42}
+.hero .meta{display:flex;gap:14px;margin-top:42px;flex-wrap:wrap}
+.hero .meta .chip{border:1.5px solid var(--ink);border-radius:40px;padding:9px 18px;font-weight:600;font-size:.82rem}
+.hero .meta .chip b{color:var(--coral-deep)}
+.scroll-hint{position:absolute;bottom:30px;left:34px;font-weight:700;font-size:.66rem;letter-spacing:.24em;color:var(--ink-dim);text-transform:uppercase;z-index:2;animation:bob 2.2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+
+/* SECTIONS */
+section{padding:104px 0;position:relative;border-top:2px solid var(--ink)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-num{font-family:var(--display);font-size:1.1rem;color:var(--coral)}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,5vw,3.4rem);line-height:.95;letter-spacing:.01em;color:var(--ink);margin-bottom:30px}
+h2 .hl{color:var(--coral)}
+h3{font-family:var(--body);font-weight:700;font-size:1.4rem;letter-spacing:-.01em;margin:34px 0 12px;color:var(--ink)}
+h4{font-family:var(--body);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-deep);margin:24px 0 8px}
+p{margin-bottom:16px;max-width:68ch}
+p.lead{font-family:var(--serif);font-style:italic;font-size:1.4rem;line-height:1.45;color:var(--ink-soft);max-width:62ch}
+strong{font-weight:700}
+em{font-style:italic;color:var(--coral-deep)}
+
+/* STAT BAND */
+.statband{background:var(--ink);border-radius:18px;padding:40px 38px;margin:46px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+@media(max-width:780px){.statband{grid-template-columns:repeat(2,1fr);gap:30px 26px;padding:32px 28px}}
+.stat .n{font-family:var(--display);font-size:clamp(2.6rem,6vw,4.4rem);color:var(--coral);line-height:.82;display:inline-block;position:relative}
+.stat .n::after{content:"";display:block;height:.13em;width:1.3em;background:var(--sun);margin-top:.1em}
+.stat .l{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:16px;color:var(--paper)}
+.stat .s{font-size:.86rem;color:#b9ac9a;margin-top:6px;line-height:1.4}
+
+/* VALUE LIST */
+.valuelist{margin:42px 0 8px;border-top:2px solid var(--ink)}
+.vrow{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;padding:28px 0;border-bottom:2px solid var(--ink)}
+.vrow .vn{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.6rem);color:var(--coral);line-height:.8}
+.vrow .vc h3{margin:0 0 8px;font-size:1.35rem}
+.vrow .vc p{margin:0;color:var(--ink-soft);font-size:1rem;max-width:62ch}
+@media(max-width:560px){.vrow{grid-template-columns:1fr;gap:10px}}
+
+/* DATA ROW */
+.datarow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px;margin-top:24px}
+.dcell{border-top:3px solid var(--coral);padding-top:14px}
+.dcell .dt{font-family:var(--display);font-size:1.12rem;text-transform:uppercase;letter-spacing:.02em}
+.dcell .dd{font-size:.9rem;color:var(--ink-dim);margin-top:8px;line-height:1.45}
+
+/* PROJECTS */
+.project{margin-top:34px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper)}
+.proj-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 28px;background:var(--ink);color:var(--paper)}
+.proj-head .pn{font-family:var(--display);font-size:1.5rem;color:var(--sun)}
+.proj-head h3{margin:0;color:var(--paper);font-size:1.35rem;flex:1;min-width:200px}
+.proj-status{font-weight:700;font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;padding:6px 13px;border-radius:40px;background:var(--coral);color:#fff}
+.proj-body{padding:28px}
+.proj-block{margin:0 0 8px}
+.proj-block h4{margin-top:18px}
+.proj-block:first-child h4{margin-top:0}
+.proj-block p{margin-bottom:0}
+
+/* IMAGE ROW */
+.imgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:24px 0}
+.imgbox{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper-2)}
+.imgbox img{width:100%;height:auto;display:block}
+.imgbox .cap{font-weight:600;font-size:.74rem;letter-spacing:.03em;color:var(--ink-dim);padding:10px 14px;border-top:2px solid var(--ink)}
+
+/* TIMELINE */
+.timeline{margin-top:40px}
+.tl-item{position:relative;padding:0 0 30px 34px;border-left:2px solid var(--line)}
+.tl-item::before{content:"";position:absolute;left:-9px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--coral);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+.tl-item:last-child{border-left-color:transparent}
+.tl-item .yr{font-family:var(--display);font-size:.95rem;color:var(--coral-deep);letter-spacing:.04em}
+.tl-item .ti{font-weight:700;font-size:1.2rem;margin:3px 0 4px}
+.tl-item .de{color:var(--ink-dim);font-size:.96rem;max-width:62ch}
+
+/* CV */
+.cv-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+@media(max-width:780px){.cv-cols{grid-template-columns:1fr}}
+.skillbar{margin:12px 0}
+.skillbar .top{display:flex;justify-content:space-between;font-weight:600;font-size:.84rem;margin-bottom:6px}
+.skillbar .top .pct{color:var(--coral-deep);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
+.skillbar .track{height:8px;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:40px;overflow:hidden}
+.skillbar .fill{height:100%;background:var(--coral);border-radius:40px}
+.cv-box{border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:6px}
+.cv-line{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;border-bottom:1.5px solid var(--line)}
+.cv-line:last-child{border-bottom:none}
+.cv-line .k{font-weight:600;font-size:.92rem}
+.cv-line .v{color:var(--ink-dim);font-weight:600;font-size:.78rem;text-align:right;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag-item{font-weight:600;font-size:.74rem;letter-spacing:.02em;padding:6px 13px;border:2px solid var(--line);border-radius:40px;color:var(--ink-dim)}
+.tag-item.hi{border-color:var(--coral);color:var(--coral-deep);background:rgba(240,80,46,.07)}
+
+/* CONTACT */
+.contact-block{margin-top:38px;padding:40px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:18px}
+.contact-block h3{color:var(--sun);margin-top:0}
+.contact-block p{color:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:24px}
+.contact-item{font-weight:600;font-size:.9rem;color:var(--paper)}
+.contact-item a{color:var(--sun);text-decoration:none;border-bottom:1px solid rgba(255,194,61,.4)}
+.contact-item span{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;color:#b9ac9a;margin-bottom:5px;font-weight:700}
+
+footer{padding:80px 0 96px;border-top:2px solid var(--ink);text-align:center;background:var(--coral)}
+footer .big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1;max-width:18ch;margin:0 auto 18px;color:var(--paper)}
+footer .sig{font-weight:700;font-size:.72rem;color:rgba(255,255,255,.85);letter-spacing:.14em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media print{
+  body{font-size:11pt;background:#fff}
+  nav,.scroll-hint,.hero::after{display:none!important}
+  .hero{min-height:auto;padding:24px 0}
+  section{padding:28px 0;page-break-inside:avoid;border-top:1.5px solid var(--ink)}
+  .reveal{opacity:1!important;transform:none!important}
+  .project,.value-cell,.contact-block{page-break-inside:avoid}
+  footer{background:#fff}
+  footer .big,footer .sig{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SAMUEL<b>.</b>BORRAS</div>
+  <ul>
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#savoirfaire">Savoir-faire</a></li>
+    <li><a href="#projets">Réalisations</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li class="cta-li"><a href="#contact" class="nav-cta">Contact →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Alternance Marketing Digital · 2026–2027</span>
+    <h1>Du terrain.<br>À <span class="hl">l'impact.</span></h1>
+    <p class="sub">Alternant marketing digital. 18 mois à construire de zéro la communication d'un club&nbsp;: marque, contenu, communauté, sponsors. Avec le réflexe de mesurer ce qui marche — pour ne jamais publier au hasard.</p>
+    <div class="meta">
+      <div class="chip">Disponible <b>septembre 2026</b></div>
+      <div class="chip">Bordeaux &amp; région</div>
+      <div class="chip">Marketing de terrain</div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ Défiler</div>
+</header>
+
+<!-- 01 — PROFIL -->
+<section id="profil">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">01</span><span class="label">Profil</span></div>
+    <h2>Je construis des marques.<br>Pas <span class="hl">juste des posts.</span></h2>
+    <p class="lead">Un site amateur, une com' à structurer, aucune démarche sponsors. Aujourd'hui : un site repensé, deux réseaux pilotés, une newsletter, une offre partenaires. Mené seul, de A à Z.</p>
+    <p>J'ai commencé par le code — Bac spécialité NSI. La réorientation vers la communication a tout changé, mais cette double culture est devenue ma force : je pense <strong>stratégie et message</strong>, et je sais aussi <strong>comment fonctionnent les outils</strong> que j'utilise — pas juste comment cliquer dessus.</p>
+    <p>Trois ans de formation (ESARC, ESP, ESD) puis une alternance en autonomie totale à l'ES Blanquefort Basket m'ont appris l'essentiel : une communication efficace, ce n'est pas faire joli. C'est <em>créer du lien</em> avec une audience précise, avec des moyens limités, et mesurer ce qui marche.</p>
+
+    <div class="statband">
+      <div class="stat"><span class="n">18</span><div class="l">mois d'alternance</div><div class="s">Autonomie complète, zéro prestataire</div></div>
+      <div class="stat"><span class="n">243</span><div class="l">publications Instagram</div><div class="s">Présence animée et structurée</div></div>
+      <div class="stat"><span class="n">440</span><div class="l">abonnés Facebook</div><div class="s">Communauté gérée en solo</div></div>
+      <div class="stat"><span class="n">4</span><div class="l">canaux pilotés</div><div class="s">Site · réseaux · newsletter · sponsors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — SAVOIR-FAIRE -->
+<section id="savoirfaire">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">02</span><span class="label">Savoir-faire</span></div>
+    <h2>Stratégie. Contenu.<br><span class="hl">Communauté.</span></h2>
+    <p class="lead">La même personne pense l'angle, produit le visuel, écrit le texte, publie, et regarde si ça a marché. Voilà ce que veut dire « être autonome ».</p>
+
+    <div class="valuelist">
+      <div class="vrow"><div class="vn">01</div><div class="vc"><h3>Penser la marque</h3><p>Cibles, positionnement, ligne éditoriale, ton. Avant de produire, je définis à qui on parle et pourquoi. Une com' cohérente se décide en amont, pas au moment de poster.</p></div></div>
+      <div class="vrow"><div class="vn">02</div><div class="vc"><h3>Produire le contenu</h3><p>Visuels (Canva, Suite Adobe), rédaction, formats récurrents, templates réutilisables. De l'affiche de match à la newsletter, je sais fabriquer ce que je conçois — vite et proprement.</p></div></div>
+      <div class="vrow"><div class="vn">03</div><div class="vc"><h3>Animer &amp; mesurer</h3><p>Community management, planning, suivi des performances par format. J'ajuste le calendrier selon ce qui fonctionne vraiment — pas selon une intuition.</p></div></div>
+    </div>
+
+    <h3>L'atout en plus : je pilote par les chiffres</h3>
+    <p>Sans formation dédiée, j'ai déjà pris l'habitude de décider avec la donnée — un réflexe que je compte pousser plus loin :</p>
+    <div class="datarow">
+      <div class="dcell"><div class="dt">Réseaux</div><div class="dd">Suivi portée &amp; engagement par format → ajustement du planning éditorial sur les performances réelles.</div></div>
+      <div class="dcell"><div class="dt">Newsletter</div><div class="dd">Taux d'ouverture et de clic analysés → contenus adaptés selon les profils d'audience.</div></div>
+      <div class="dcell"><div class="dt">Site</div><div class="dd">Comportement visiteurs &amp; SEO local → optimisations mesurées sur les positions Google.</div></div>
+      <div class="dcell"><div class="dt">Prospection</div><div class="dd">Suivi des taux de réponse par canal (terrain vs LinkedIn) → arbitrage des efforts.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — RÉALISATIONS -->
+<section id="projets">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">03</span><span class="label">Réalisations</span></div>
+    <h2>Du concret.<br><span class="hl">En ligne, en vrai.</span></h2>
+
+    <!-- PROJET 1 : SITE ESB -->
+    <div class="project">
+      <div class="proj-head">
+        <span class="pn">01</span>
+        <h3>Chef de projet — site ES Blanquefort Basket</h3>
+        <span class="proj-status">En ligne</span>
+      </div>
+      <div class="proj-body">
+        <div class="imgrow">
+          <div class="imgbox">
+            <img src="site-accueil.jpg" alt="Page d'accueil site ESB Basketball">
+            <div class="cap">Page d'accueil — site ES Blanquefort Basket</div>
+          </div>
+          <div class="imgbox">
+            <img src="offres-partenaires.jpg" alt="Page offres partenaires">
+            <div class="cap">Page Offres Partenaires — structure &amp; pricing</div>
+          </div>
+        </div>
+        <div class="proj-block">
+          <h4>Le défi</h4>
+          <p>Le club avait un site, mais amateur : monté par des bénévoles sur un outil gratuit, peu engageant et difficile à faire vivre. Ma mission : le repenser entièrement — un site professionnel, responsive, gérable en autonomie par le club, à budget zéro.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Ce que j'ai porté</h4>
+          <p>L'<strong>intégralité de la conception</strong> : audit des besoins avec le Comité Directeur, définition des cibles (parents, adhérents, sponsors, grand public), architecture de l'information, arborescence, stratégie de contenu et <strong>SEO local</strong>. Intégration d'une boutique en ligne. La production technique s'est faite <strong>avec assistance IA</strong> — ce qui m'a appris à cadrer un besoin et à diriger un outil pour produire ce qui demandait hier un développeur.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Compétences</h4>
+          <p>Analyse de besoin · Architecture d'information · Brief · SEO local · UX contenu · Pilotage par le trafic &amp; le positionnement · Usage opérationnel de l'IA générative</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJET 2 : RÉSEAUX -->
+    <div class="project">
+      <div class="proj-head">
+        <span class="pn">02</span>
+        <h3>Stratégie éditoriale &amp; réseaux sociaux</h3>
+        <span class="proj-status">6 mois continus</span>
+      </div>
+      <div class="proj-body">
+        <div class="imgrow">
+          <div class="imgbox">
+            <img src="instagram.jpg" alt="Compte Instagram ESB Basketball">
+            <div class="cap">Instagram — 243 publications</div>
+          </div>
+          <div class="imgbox">
+            <img src="facebook.jpg" alt="Page Facebook ESB Basketball">
+            <div class="cap">Facebook — 440 abonnés</div>
+          </div>
+          <div class="imgbox">
+            <img src="affiche-match.jpg" alt="Affiche de match créée pour l'ESB">
+            <div class="cap">Template affiche match — format Championnat</div>
+          </div>
+        </div>
+        <div class="proj-block">
+          <h4>Le défi</h4>
+          <p>Structurer et faire monter en puissance la présence du club sur Facebook et Instagram — une ligne éditoriale cohérente, avec Canva, Meta Business Suite et zéro budget pub.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Ce que j'ai mis en place</h4>
+          <p>Une ligne éditoriale (formats récurrents : matchs, résultats, coulisses, événements), un planning de publication, les templates visuels, et l'analyse des performances par format pour ajuster le calendrier. Newsletter complémentaire vers adhérents et partenaires, avec suivi des taux d'ouverture et de clic.</p>
+        </div>
+        <div class="imgrow">
+          <div class="imgbox">
+            <img src="newsletter.jpg" alt="Newsletter du club">
+            <div class="cap">Newsletter ESB — tombola, événements, partenaires</div>
+          </div>
+        </div>
+        <div class="proj-block">
+          <h4>Compétences</h4>
+          <p>Stratégie éditoriale · Community management · Création de contenu (visuel + rédactionnel) · Analyse de performance · Email marketing · Segmentation</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJET 3 : SPONSORS -->
+    <div class="project">
+      <div class="proj-head">
+        <span class="pn">03</span>
+        <h3>Prospection sponsors — stratégie &amp; terrain</h3>
+        <span class="proj-status">En cours</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-block">
+          <h4>Le défi</h4>
+          <p>Structurer la première démarche commerciale de l'histoire du club : construire une offre de partenariat, identifier les cibles, prospecter, convertir. Objectif : 3 sponsors minimum pour la saison 2026-2027.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Ce que j'ai construit et mené</h4>
+          <p>Définition du profil sponsor cible (commerces de proximité, ancrage local), construction d'une offre à plusieurs niveaux (100 € à 1 500 € selon visibilité), démarchage terrain direct + LinkedIn, et un pipeline de suivi des contacts avec état des échanges et relances programmées.</p>
+        </div>
+        <div class="imgrow">
+          <div class="imgbox">
+            <img src="offres-partenaires.jpg" alt="Offres partenaires">
+            <div class="cap">Structure des offres — 8 formules de 100 € à 1 500 €</div>
+          </div>
+        </div>
+        <div class="proj-block">
+          <h4>Compétences</h4>
+          <p>Construction d'offre B2B · Prospection multicanal · Gestion de pipeline · Argumentation commerciale · Gestion des objections · Suivi par canal</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJET 4 : ARIA -->
+    <div class="project">
+      <div class="proj-head">
+        <span class="pn">04</span>
+        <h3>Direction créative — escape game A.R.I.A</h3>
+        <span class="proj-status">Livré · 30 participants</span>
+      </div>
+      <div class="proj-body">
+        <div class="imgrow">
+          <div class="imgbox">
+            <img src="aria-affiche.jpg" alt="Affiche Projet ARIA">
+            <div class="cap">Affiche officielle — A.R.I.A DEEPSCAN</div>
+          </div>
+          <div class="imgbox">
+            <img src="aria-regie.jpg" alt="Interface ARIA en jeu">
+            <div class="cap">Régie double écran — interface de jeu en direct</div>
+          </div>
+          <div class="imgbox">
+            <img src="aria-interface.jpg" alt="Écran immersif ARIA">
+            <div class="cap">Écran immersif — univers visuel du jeu</div>
+          </div>
+        </div>
+        <div class="proj-block">
+          <h4>Le projet</h4>
+          <p>Conception et organisation d'un escape game immersif. Scénario : A.R.I.A, une IA qui prend le contrôle de la salle pendant une démonstration. 30 participants, 6 groupes, 3 h de session.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Mon rôle</h4>
+          <p>Conception scénaristique, design des énigmes, identité visuelle (affiche, écrans), mise en place du décor immersif, régie et coordination en direct (écrans, lumières, son, timer). Parti pris créatif : intégrer de vrais <strong>dilemmes moraux</strong> au gameplay pour rendre l'expérience marquante.</p>
+        </div>
+        <div class="proj-block">
+          <h4>Ce que ça montre</h4>
+          <p>Direction créative complète d'un concept à l'exécution · Gestion d'un événement live · Création d'une identité visuelle cohérente · Travail d'équipe et coordination sous pression</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — PARCOURS -->
+<section id="parcours">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">04</span><span class="label">Parcours</span></div>
+    <h2>Chaque étape<br>a ajouté <span class="hl">une couche.</span></h2>
+    <p class="lead">La tech d'abord. Puis la stratégie. Puis le terrain. Aujourd'hui : la communication d'une marque, prise en main de bout en bout.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="yr">JUSQU'EN 2022</div>
+        <div class="ti">Bac · spécialité NSI</div>
+        <div class="de">Les fondations techniques. Algorithmique, logique, compréhension des systèmes — un atout qui ne disparaît pas quand on passe à la com'.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2022–2025</div>
+        <div class="ti">ESARC + ESP · Communication &amp; Marketing</div>
+        <div class="de">Construction de la culture com' : stratégie de marque, comportement consommateur, étude de marché, positionnement.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2023</div>
+        <div class="ti">Stage · Buzz &amp; Conseils</div>
+        <div class="de">Premières campagnes de marketing numérique, rédaction réseaux, analyse de performance sous Google Analytics.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">AVRIL–JUIL. 2025</div>
+        <div class="ti">Stages · PimpMyMark · Le Cube · Espace.com</div>
+        <div class="de">Trois missions en agence sur un semestre : charte graphique et présence LinkedIn, contenus éditoriaux, missions digitales polyvalentes.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2025–2026</div>
+        <div class="ti">ESD · Bachelor 3 Marketing Digital</div>
+        <div class="de">Le passage à l'opérationnel : SEO, automatisation, contenus, analyse de performance. L'alternance comme vrai terrain d'apprentissage.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">JANVIER 2026 → PRÉSENT</div>
+        <div class="ti">Alternance · ES Blanquefort Basket</div>
+        <div class="de">Seul responsable de toute la présence digitale du club. Site, réseaux, newsletter, sponsors, événementiel. Autonomie totale, moyens limités — le meilleur terrain possible.</div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">SEPTEMBRE 2026</div>
+        <div class="ti">Mastère Marketing Digital</div>
+        <div class="de">La spécialisation qui pousse le profil plus loin : stratégie digitale, acquisition, pilotage par la donnée. La suite logique de l'alternance.</div>
+      </div>
+    </div>
+
+    <h3>Ma façon de travailler</h3>
+    <p><strong>Stratégique avant exécutant.</strong> Je veux comprendre le pourquoi avant de produire. Ça donne de la cohérence — surtout en autonomie totale.</p>
+    <p><strong>Autonome, mais pas isolé.</strong> J'ai appris à aller chercher le feedback activement, même quand personne ne le demande.</p>
+    <p><strong>Résilient par construction.</strong> ParcourSup, classe non ouverte, alternance tardive : chaque obstacle a mené vers mieux que prévu.</p>
+  </div>
+</section>
+
+<!-- 05 — CV -->
+<section id="cv">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">05</span><span class="label">CV</span></div>
+    <h2>La fiche <span class="hl">complète.</span></h2>
+    <p class="lead">21 ans. Profil marketing digital autonome — créa + data, background NSI, 18 mois d'alternance terrain. Je cherche une entreprise où je peux déjà contribuer, pas juste observer.</p>
+
+    <div class="cv-cols">
+      <div>
+        <h4>Compétences marketing</h4>
+        <div class="skillbar"><div class="top"><span>Stratégie &amp; positionnement</span><span class="pct">Solide</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Community management</span><span class="pct">Opérationnel</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Création de contenu (visuel + rédac)</span><span class="pct">Opérationnel</span></div><div class="track"><div class="fill" style="width:82%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>SEO contenu &amp; technique</span><span class="pct">Opérationnel</span></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Email marketing &amp; segmentation</span><span class="pct">Opérationnel</span></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
+
+        <h4 style="margin-top:28px">L'atout en plus</h4>
+        <div class="skillbar"><div class="top"><span>Analyse de performance</span><span class="pct">Pratiqué</span></div><div class="track"><div class="fill" style="width:65%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Usage opérationnel IA générative</span><span class="pct">Pratiqué</span></div><div class="track"><div class="fill" style="width:68%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Data appliquée au marketing</span><span class="pct">En montée</span></div><div class="track"><div class="fill" style="width:40%"></div></div></div>
+      </div>
+
+      <div>
+        <h4>Outils</h4>
+        <div class="tags">
+          <span class="tag-item hi">Meta Business Suite</span>
+          <span class="tag-item hi">Canva</span>
+          <span class="tag-item hi">Suite Adobe</span>
+          <span class="tag-item hi">Elementor (WordPress)</span>
+          <span class="tag-item hi">Claude / ChatGPT</span>
+          <span class="tag-item">Google Analytics</span>
+          <span class="tag-item">Search Console</span>
+          <span class="tag-item">Brevo / Mailchimp</span>
+          <span class="tag-item">Hostinger</span>
+          <span class="tag-item">LinkedIn</span>
+          <span class="tag-item">Notion</span>
+        </div>
+
+        <h4 style="margin-top:26px">Formation</h4>
+        <div class="cv-box">
+          <div class="cv-line"><span class="k">Mastère Marketing Digital</span><span class="v">sept. 2026</span></div>
+          <div class="cv-line"><span class="k">Bachelor Marketing Digital — ESD</span><span class="v">2025–2026</span></div>
+          <div class="cv-line"><span class="k">Communication &amp; Marketing — ESP</span><span class="v">2023–2025</span></div>
+          <div class="cv-line"><span class="k">ESARC — Communication</span><span class="v">2022–2023</span></div>
+          <div class="cv-line"><span class="k">Bac Général · NSI, Maths, LLCE Anglais</span><span class="v">2022</span></div>
+        </div>
+
+        <h4 style="margin-top:26px">Expériences</h4>
+        <div class="cv-box">
+          <div class="cv-line"><span class="k">Alternant com' digitale — ESB Basket</span><span class="v">janv. 2026–auj.</span></div>
+          <div class="cv-line"><span class="k">Stagiaire Com' — Espace.com</span><span class="v">juin–juil. 2025</span></div>
+          <div class="cv-line"><span class="k">Stagiaire Com' — PimpMyMark</span><span class="v">avr.–mai 2025</span></div>
+          <div class="cv-line"><span class="k">Stagiaire Com' — Le Cube</span><span class="v">2025</span></div>
+          <div class="cv-line"><span class="k">Stagiaire Com' — Buzz &amp; Conseils</span><span class="v">2023</span></div>
+          <div class="cv-line"><span class="k">Bénévole com' — ESB Basket</span><span class="v">dep. 2021</span></div>
+        </div>
+
+        <h4 style="margin-top:26px">Langues &amp; centres d'intérêt</h4>
+        <div class="tags">
+          <span class="tag-item">Français — natif</span>
+          <span class="tag-item hi">Anglais — B2</span>
+          <span class="tag-item">Espagnol — B1</span>
+          <span class="tag-item hi">Basket — 16 ans</span>
+          <span class="tag-item">Jeux vidéo stratégie / RPG</span>
+          <span class="tag-item">Lecture SF &amp; fantasy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 — CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">06</span><span class="label">Contact</span></div>
+    <h2>On en parle ?<br><span class="hl">Septembre 2026.</span></h2>
+    <p class="lead">Disponible en alternance dès septembre 2026 sur un poste marketing digital. Profil autonome, créa + data, avec une vraie pratique terrain. Si ça matche, écrivez-moi.</p>
+
+    <div class="contact-block">
+      <h3>Me contacter</h3>
+      <p>Le plus direct : un message LinkedIn ou un email. Je réponds vite.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:samuelborras7@gmail.com">samuelborras7@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>LinkedIn</span>
+          <a href="https://www.linkedin.com/in/samuel-borras-4b2b90248/" target="_blank">samuel-borras</a>
+        </div>
+        <div class="contact-item">
+          <span>Localisation</span>
+          Blanquefort / Bordeaux (33)
+        </div>
+        <div class="contact-item">
+          <span>Disponibilité</span>
+          Alternance · Septembre 2026
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Une marque qui parle vraiment à sa communauté. C'est ce que je sais faire.</div>
+    <div class="sig">Samuel Borras · Candidature alternance Marketing Digital · 2026</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in') });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
